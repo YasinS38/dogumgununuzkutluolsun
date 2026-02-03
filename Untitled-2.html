@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İyi ki Doğdun Nebi 🎉</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at top, #111, #000);
+        color: white;
+        overflow-x: hidden;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 40px 16px 80px;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: clamp(32px, 6vw, 48px);
+        color: #00ffd5;
+    }
+
+    h2 {
+        font-weight: 300;
+        color: #aaa;
+        margin-bottom: 40px;
+        font-size: clamp(16px, 4vw, 20px);
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+        margin-bottom: 60px;
+    }
+
+    .photo-card {
+        background: rgba(255,255,255,0.05);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 0 25px rgba(0,255,213,0.2);
+    }
+
+    .photo-card img {
+        width: 100%;
+        height: 340px;
+        object-fit: cover;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+
+    .photo-card img:hover {
+        transform: scale(1.03);
+    }
+
+    .text {
+        padding: 14px;
+        font-size: 15px;
+        line-height: 1.5;
+        color: #ddd;
+    }
+
+    .highlight {
+        color: #00ffd5;
+        font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+        .photo-card img {
+            height: 280px;
+        }
+    }
+
+    .message {
+        background: rgba(255,255,255,0.05);
+        padding: 35px 22px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 30px rgba(0,255,213,0.15);
+    }
+
+    .message h3 {
+        color: #00ffd5;
+        font-size: clamp(22px, 5vw, 28px);
+        margin-bottom: 20px;
+    }
+
+    .message p {
+        font-size: clamp(15px, 4vw, 18px);
+        line-height: 1.7;
+        color: #ddd;
+    }
+
+    .signature {
+        margin-top: 25px;
+        font-size: 18px;
+        color: #00ffd5;
+    }
+
+    /* Lightbox */
+    .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.9);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 999;
+    }
+
+    .lightbox img {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 15px;
+    }
+
+    /* Confetti */
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+
+    /* Footer */
+    .footer {
+        position: fixed;
+        bottom: 10px;
+        left: 12px;
+        font-size: 13px;
+        color: #888;
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+    <h1>İyi ki Doğdun Nebi 🎂</h1>
+    <h2>Yeni yaş — yeni hedefler</h2>
+
+    <div class="gallery">
+
+        <!-- 1. FOTO -->
+        <div class="photo-card">
+            <img src="foto1.jpg" onclick="openLightbox(this.src)">
+            <div class="text">
+                <span class="highlight">Ablan istedi:</span><br>
+                En değerli varlığım sensin.  
+                Seni çok seviyorum.  
+                Doğum günün kutlu olsun 💙
+            </div>
+        </div>
+
+        <!-- MOTİVASYON SÖZLERİ -->
+        <div class="photo-card">
+            <img src="foto2.jpg" onclick="openLightbox(this.src)">
+            <div class="text">
+                Bugün attığın küçük adımlar, yarının büyük farkını yaratır.
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <img src="foto3.jpg" onclick="openLightbox(this.src)">
+            <div class="text">
+                Gelecek, vazgeçmeyenlerin elinde şekillenir.
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <img src="foto4.jpg" onclick="openLightbox(this.src)">
+            <div class="text">
+                Hedef netse, yolun zorluğu önemli değildir.
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <img src="foto5.jpg" onclick="openLightbox(this.src)">
+            <div class="text">
+                Disiplin bugün zorlar, yarın özgür bırakır.
+            </div>
+        </div>
+
+        <div class="photo-card">
+            <img src="foto6.jpg" onclick="openLightbox(this.src)">
+            <div class="text">
+                Kendi yolunu çiz, gerisi zaten uyum sağlar.
+            </div>
+        </div>
+
+    </div>
+
+    <div class="message">
+        <h3>Abisinden Tavsiye 😎</h3>
+        <p>
+            Nebi, kan bağı yok ama kardeşlerimden farkın yok.
+        </p>
+        <p>
+            Hızlı gitmek kolay, önemli olan doğru yönde kalıcı ilerlemek.
+        </p>
+        <p>
+            Kendine yatırım yap, zaman mutlaka karşılığını verir.
+        </p>
+
+        <div class="signature">
+            — Abinden 👊
+        </div>
+    </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg">
+</div>
+
+<div class="footer">
+    Hazırlayan: Yasin Şahin
+</div>
+
+<script>
+function openLightbox(src) {
+    document.getElementById("lightboxImg").src = src;
+    document.getElementById("lightbox").style.display = "flex";
+}
+function closeLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+}
+
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+let confetti = [];
+function Confetti() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height - canvas.height;
+    this.size = Math.random() * 6 + 3;
+    this.speed = Math.random() * 2 + 1.5;
+    this.color = `hsl(${Math.random() * 360},100%,50%)`;
+}
+for (let i = 0; i < 150; i++) confetti.push(new Confetti());
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach(c => {
+        ctx.fillStyle = c.color;
+        ctx.fillRect(c.x, c.y, c.size, c.size);
+        c.y += c.speed;
+        if (c.y > canvas.height) {
+            c.y = -10;
+            c.x = Math.random() * canvas.width;
+        }
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
